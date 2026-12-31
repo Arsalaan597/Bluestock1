@@ -28,7 +28,7 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = BASE_DIR / "bluestock_mf.db"
-DEFAULT_SCORECARD_PATH = BASE_DIR / "fund_scorecard.csv"
+DEFAULT_SCORECARD_PATH = BASE_DIR / "data" / "processed" / "fund_scorecard.csv"
 
 RISK_FREE_ANNUAL = 0.065
 TRADING_DAYS_PER_YEAR = 252
@@ -190,7 +190,7 @@ def recommend_funds(
     db_path : Path or str
         Path to ``bluestock_mf.db``.
     scorecard_path : Path or str
-        Path to Day 3 ``fund_scorecard.csv`` (falls back to live DB calculation if absent).
+        Path to Day 3 ``data/processed/fund_scorecard.csv`` (falls back to live DB calculation if absent).
 
     Returns
     -------

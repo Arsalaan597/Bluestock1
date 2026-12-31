@@ -135,7 +135,7 @@ table alpha_beta
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\alpha_beta.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\alpha_beta.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"sub_category", type text}, {"alpha", type number}, {"beta", type number}, {"r_value", type number}, {"r_squared", type number}, {"p_value", type number}, {"std_err", type number}, {"n_obs", Int64.Type}, {"tracking_error_nifty100", type number}, {"tracking_error_nifty50", type number}})
 				in

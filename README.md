@@ -21,14 +21,14 @@ An end-to-end financial data analytics capstone project for **Bluestock Fintech*
 
 ```text
 bluestock/
-├── bluestock_mf_dashboard.Report/        # Power BI PBIR report definition (5 pages)
-├── bluestock_mf_dashboard.SemanticModel/ # Power BI semantic model definition
 ├── dashboard/
-│   ├── bluestock_mf_dashboard.pbix       # Power BI Desktop workbook
-│   └── Dashboard.pdf                     # Exported 5-page Power BI dashboard PDF
+│   ├── bluestock_mf_dashboard.Report/        # Power BI PBIR report definition (5 pages)
+│   ├── bluestock_mf_dashboard.SemanticModel/ # Power BI semantic model definition
+│   ├── bluestock_mf.pbix                     # Power BI Desktop workbook
+│   └── Dashboard.pdf                         # Exported 5-page Power BI dashboard PDF
 ├── data/
-│   ├── raw/                              # Raw AMFI NAVs & industry CSV disclosures
-│   └── processed/                        # 10 cleaned analytical CSVs
+│   ├── raw/                                  # Raw AMFI NAVs & industry CSV disclosures
+│   └── processed/                            # 13 cleaned & analytics CSVs (incl. alpha_beta, fund_scorecard, var_cvar_report)
 ├── notebooks/
 │   ├── EDA_Analysis.ipynb                # Industry, SIP, flow, & demographic EDA
 │   ├── Performance_Analytics.ipynb       # Composite fund scorecard & benchmark analysis
@@ -53,10 +53,7 @@ bluestock/
 │   ├── inspect_data.py                   # Raw dataset profiling
 │   ├── live_nav_fetch.py                 # AMFI feed helper
 │   └── validate_amfi.py                  # AMFI code validation
-├── alpha_beta.csv                        # OLS Alpha/Beta & tracking error (40 schemes)
-├── fund_scorecard.csv                    # 5-factor composite fund scorecard (40 schemes)
-├── var_cvar_report.csv                   # 95% historical daily VaR & CVaR (40 schemes)
-├── data_dictionary.md                    # Column-level schema documentation
+├── data_dictionary.md                        # Column-level schema documentation
 ├── requirements.txt                      # Python dependencies
 └── .gitignore                            # Ignores .venv/, __pycache__/, and *.db
 ```
@@ -93,7 +90,7 @@ python scripts/recommender.py --risk Moderate --top-n 3
 
 ## Power BI Dashboard Overview
 
-Open [`dashboard/bluestock_mf_dashboard.pbix`](dashboard/bluestock_mf_dashboard.pbix) (or view the static export [`dashboard/Dashboard.pdf`](dashboard/Dashboard.pdf)) styled with [`reports/powerbi/bluestock_theme.json`](reports/powerbi/bluestock_theme.json):
+Open [`dashboard/bluestock_mf.pbix`](dashboard/bluestock_mf.pbix) (or view the static export [`dashboard/Dashboard.pdf`](dashboard/Dashboard.pdf)) styled with [`reports/powerbi/bluestock_theme.json`](reports/powerbi/bluestock_theme.json):
 
 1. **Industry Overview:** Top-10 AMCs AUM (`₹62.74L Cr`), Dec 2025 SIP peak (`₹31,002 Cr`), and `26.12 Cr` folios.
 2. **Fund Performance:** 40-scheme risk-return scatter, composite scorecard rankings, and expense ratio comparison.
@@ -107,4 +104,4 @@ Open [`dashboard/bluestock_mf_dashboard.pbix`](dashboard/bluestock_mf_dashboard.
 
 - **Executive Report:** [`reports/Final_Report.pdf`](reports/Final_Report.pdf)
 - **Presentation Deck:** [`reports/Presentation.pptx`](reports/Presentation.pptx) (12 slides, 16:9 Bluestock branding)
-- **Power BI Dashboard:** [`dashboard/bluestock_mf_dashboard.pbix`](dashboard/bluestock_mf_dashboard.pbix) & [`dashboard/Dashboard.pdf`](dashboard/Dashboard.pdf)
+- **Power BI Dashboard:** [`dashboard/bluestock_mf.pbix`](dashboard/bluestock_mf.pbix) & [`dashboard/Dashboard.pdf`](dashboard/Dashboard.pdf)

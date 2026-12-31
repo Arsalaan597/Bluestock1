@@ -255,7 +255,7 @@ table fund_scorecard
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\fund_scorecard.csv"),[Delimiter=",", Columns=25, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\fund_scorecard.csv"),[Delimiter=",", Columns=25, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"sub_category", type text}, {"expense_ratio_pct", type number}, {"cagr_1yr", type number}, {"cagr_3yr", type number}, {"cagr_5yr", type text}, {"sharpe_ratio", type number}, {"sortino_ratio", type number}, {"alpha", type number}, {"beta", type number}, {"tracking_error_nifty100", type number}, {"tracking_error_nifty50", type number}, {"max_drawdown", type number}, {"peak_date", type date}, {"trough_date", type date}, {"score_3yr_cagr", type number}, {"score_sharpe", type number}, {"score_alpha", type number}, {"score_expense", type number}, {"score_drawdown", type number}, {"composite_score", type number}, {"overall_rank", Int64.Type}})
 				in

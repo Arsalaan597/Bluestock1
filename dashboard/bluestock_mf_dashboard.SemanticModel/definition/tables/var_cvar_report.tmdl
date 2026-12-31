@@ -113,7 +113,7 @@ table var_cvar_report
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\var_cvar_report.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\var_cvar_report.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"sub_category", type text}, {"risk_grade", type text}, {"n_obs", Int64.Type}, {"mean_daily_return", type number}, {"std_daily_return", type number}, {"min_daily_return", type number}, {"var_95", type number}, {"cvar_95", type number}})
 				in
