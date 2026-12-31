@@ -1,0 +1,201 @@
+table scheme_performance
+	lineageTag: 328af3d0-1c6f-4e87-b479-a024496415ee
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: b390b00d-2653-43a8-99c3-eb778d24a606
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheme_name
+		dataType: string
+		lineageTag: c22f03a2-8085-48f0-8921-cea4a2736819
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_house
+		dataType: string
+		lineageTag: 92d61d5e-1234-434b-92bb-fb041fe996e9
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 722ce77a-5b9b-40fe-bbb1-281344d2311b
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan
+		dataType: string
+		lineageTag: d2df3e6d-052a-4539-a015-a7ba962162bb
+		summarizeBy: none
+		sourceColumn: plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_1yr_pct
+		dataType: double
+		lineageTag: 477a255c-b3f9-4a6e-a478-95bce031e10e
+		summarizeBy: sum
+		sourceColumn: return_1yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_3yr_pct
+		dataType: double
+		lineageTag: 9ab6d2cc-6387-4fbd-8922-1d38bf70d02c
+		summarizeBy: sum
+		sourceColumn: return_3yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_5yr_pct
+		dataType: double
+		lineageTag: 1374621d-5de8-4fa9-9710-b39196bd58c7
+		summarizeBy: sum
+		sourceColumn: return_5yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column benchmark_3yr_pct
+		dataType: double
+		lineageTag: 3dc2c26c-06fa-4f07-90cb-394bc8c0335c
+		summarizeBy: sum
+		sourceColumn: benchmark_3yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column alpha
+		dataType: double
+		lineageTag: 3f81f18c-43fc-4807-97df-8a8f01649129
+		summarizeBy: sum
+		sourceColumn: alpha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column beta
+		dataType: double
+		lineageTag: 9e8a3410-c007-4a9b-afbe-2c852c44bcb2
+		summarizeBy: sum
+		sourceColumn: beta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sharpe_ratio
+		dataType: double
+		lineageTag: 0d63b377-ef48-420e-a2cf-88d8ed72b2f5
+		summarizeBy: sum
+		sourceColumn: sharpe_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sortino_ratio
+		dataType: double
+		lineageTag: 4fc1c82a-cf53-45f8-8dce-24f3889ef55b
+		summarizeBy: sum
+		sourceColumn: sortino_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column std_dev_ann_pct
+		dataType: double
+		lineageTag: 6ddd82fa-b4c2-46d3-81af-74698c3193da
+		summarizeBy: sum
+		sourceColumn: std_dev_ann_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_drawdown_pct
+		dataType: double
+		lineageTag: 568cbe12-af2b-43b1-9a9a-46bca5044d4e
+		summarizeBy: sum
+		sourceColumn: max_drawdown_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aum_crore
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7a124ff1-9a94-4009-b4c5-54cc6df10ab7
+		summarizeBy: sum
+		sourceColumn: aum_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_ratio_pct
+		dataType: double
+		lineageTag: 5c0b2ebd-294c-4ef2-aedb-53255b3a1d09
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column morningstar_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 580a1cbe-810b-4f93-8d4c-9cb70f52d9fc
+		summarizeBy: sum
+		sourceColumn: morningstar_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_grade
+		dataType: string
+		lineageTag: cb09e5bb-6c70-4d33-b9c8-610c19fa6cb4
+		summarizeBy: none
+		sourceColumn: risk_grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_anomaly_flagged
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e4a379b-11df-49b5-afde-5865719b0c59
+		summarizeBy: sum
+		sourceColumn: is_anomaly_flagged
+
+		annotation SummarizationSetBy = Automatic
+
+	partition scheme_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\scheme_performance.csv"),[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"plan", type text}, {"return_1yr_pct", type number}, {"return_3yr_pct", type number}, {"return_5yr_pct", type number}, {"benchmark_3yr_pct", type number}, {"alpha", type number}, {"beta", type number}, {"sharpe_ratio", type number}, {"sortino_ratio", type number}, {"std_dev_ann_pct", type number}, {"max_drawdown_pct", type number}, {"aum_crore", Int64.Type}, {"expense_ratio_pct", type number}, {"morningstar_rating", Int64.Type}, {"risk_grade", type text}, {"is_anomaly_flagged", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

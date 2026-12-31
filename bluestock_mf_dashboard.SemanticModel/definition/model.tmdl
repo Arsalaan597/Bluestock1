@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["aum_by_fund_house","benchmark_indices","category_inflows","fund_master","industry_folio_count","investor_transactions","monthly_sip_inflows","nav_history","portfolio_holdings","scheme_performance","fund_scorecard","alpha_beta","var_cvar_report","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table aum_by_fund_house
+ref table DateTableTemplate_0de8fa5a-a27a-459f-96d5-2823c5bd24f5
+ref table benchmark_indices
+ref table category_inflows
+ref table fund_master
+ref table LocalDateTable_d518e850-0f35-481f-926d-20c448bdc3df
+ref table industry_folio_count
+ref table investor_transactions
+ref table monthly_sip_inflows
+ref table nav_history
+ref table portfolio_holdings
+ref table scheme_performance
+ref table fund_scorecard
+ref table LocalDateTable_e8295c74-03e0-4887-9180-988d97bb35c3
+ref table LocalDateTable_a31e03a7-2976-46e5-81f1-f9363806317f
+ref table alpha_beta
+ref table var_cvar_report
+ref table DimDate
+ref table _Measures
+
+ref cultureInfo en-US
+

@@ -1,0 +1,89 @@
+table portfolio_holdings
+	lineageTag: 50a361a0-95e8-4413-bedf-190268ccca31
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b1ba842-d004-4c70-843a-885af78d90e7
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_symbol
+		dataType: string
+		lineageTag: 871eb19b-5299-45cc-a070-730ce7283ff3
+		summarizeBy: none
+		sourceColumn: stock_symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_name
+		dataType: string
+		lineageTag: 3a65f550-f8f5-434c-a69a-6bc6f1de1ecd
+		summarizeBy: none
+		sourceColumn: stock_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: af21a094-edbe-4c2c-bba0-940c2aea387a
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_pct
+		dataType: double
+		lineageTag: 5c99e0ac-5bb9-488d-a11f-c9c408139981
+		summarizeBy: sum
+		sourceColumn: weight_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_value_cr
+		dataType: double
+		lineageTag: 9ce858ea-2802-44eb-9037-c50a84b0a5a0
+		summarizeBy: sum
+		sourceColumn: market_value_cr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_price_inr
+		dataType: double
+		lineageTag: f3b9f2fd-6e4d-4cc6-9cc3-751ff8bc9999
+		summarizeBy: sum
+		sourceColumn: current_price_inr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column portfolio_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 602f37b2-d251-45cb-bb20-5b0b62a8b043
+		summarizeBy: none
+		sourceColumn: portfolio_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition portfolio_holdings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\portfolio_holdings.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"stock_symbol", type text}, {"stock_name", type text}, {"sector", type text}, {"weight_pct", type number}, {"market_value_cr", type number}, {"current_price_inr", type number}, {"portfolio_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

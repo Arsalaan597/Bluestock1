@@ -1,0 +1,123 @@
+table var_cvar_report
+	lineageTag: 231f14c6-df31-432a-a189-e6d2e161804c
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 9aa3fe06-7827-4b52-8f89-0872bd5e70be
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheme_name
+		dataType: string
+		lineageTag: 81658f78-65ed-4c3a-a45d-d5d3fa8300df
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_house
+		dataType: string
+		lineageTag: 78f07594-242b-4b6f-8759-438a37a82414
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 45fd5c5e-9a31-4ed6-9a7e-7076262f300c
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: 217f5261-c3fc-47c9-b2eb-9380b742b8c3
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_grade
+		dataType: string
+		lineageTag: c24dbd51-f9cf-4b15-8d43-ddf5165b3cbf
+		summarizeBy: none
+		sourceColumn: risk_grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_obs
+		dataType: int64
+		formatString: 0
+		lineageTag: 88f61559-a9f9-4405-9d7b-768441d2e5bf
+		summarizeBy: sum
+		sourceColumn: n_obs
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_daily_return
+		dataType: double
+		lineageTag: c58d6df6-c7b5-432e-ae82-6fb23cbbf837
+		summarizeBy: sum
+		sourceColumn: mean_daily_return
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column std_daily_return
+		dataType: double
+		lineageTag: 332522d1-1565-457f-97d2-dc1e846aca4c
+		summarizeBy: sum
+		sourceColumn: std_daily_return
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_daily_return
+		dataType: double
+		lineageTag: 3da35014-3e3d-4b54-a0a7-3ce14bc9c7bb
+		summarizeBy: sum
+		sourceColumn: min_daily_return
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column var_95
+		dataType: double
+		lineageTag: c44b2601-0dfd-491e-8a85-10687e00803e
+		summarizeBy: sum
+		sourceColumn: var_95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cvar_95
+		dataType: double
+		lineageTag: 3b485d43-50be-475b-a2bc-68f81daf8d72
+		summarizeBy: sum
+		sourceColumn: cvar_95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition var_cvar_report = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\var_cvar_report.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"sub_category", type text}, {"risk_grade", type text}, {"n_obs", Int64.Type}, {"mean_daily_return", type number}, {"std_daily_return", type number}, {"min_daily_return", type number}, {"var_95", type number}, {"cvar_95", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

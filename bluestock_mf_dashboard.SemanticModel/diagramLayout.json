@@ -1,0 +1,216 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 550.32110876821525,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1254.6288010759076,
+            "y": 422.44437667467059
+          },
+          "nodeIndex": "aum_by_fund_house",
+          "nodeLineageTag": "c6271de6-7140-4783-97a5-1889c15d6a3a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1538.6288010759076,
+            "y": 446.44437667467059
+          },
+          "nodeIndex": "benchmark_indices",
+          "nodeLineageTag": "d916e530-93a5-4313-b5c8-cb44a27b8677",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1822.6288010759076,
+            "y": 446.44437667467059
+          },
+          "nodeIndex": "category_inflows",
+          "nodeLineageTag": "1e947bee-1bd9-439d-9d71-7e25f7f8e519",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 447.11872820079145,
+            "y": 307.931176389395
+          },
+          "nodeIndex": "fund_master",
+          "nodeLineageTag": "df9da94f-63c3-4eba-a637-8edec567570a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2106.6288010759076,
+            "y": 410.44437667467059
+          },
+          "nodeIndex": "industry_folio_count",
+          "nodeLineageTag": "fda3515e-980d-4576-ab95-e6f77dc53f41",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 209.53950399880875,
+            "y": 661.65012267685847
+          },
+          "nodeIndex": "investor_transactions",
+          "nodeLineageTag": "cc08a02b-6e66-4a8d-af42-9e7c9f939ecb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2390.6288010759076,
+            "y": 410.44437667467059
+          },
+          "nodeIndex": "monthly_sip_inflows",
+          "nodeLineageTag": "d0f866e9-f809-44d1-be60-743c2be7f75e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 268.08487780715905,
+            "y": 102.93939224617156
+          },
+          "nodeIndex": "nav_history",
+          "nodeLineageTag": "5e075d18-064a-47b5-b4f9-db4ac1b246e0",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 336.04652917566034
+          },
+          "nodeIndex": "portfolio_holdings",
+          "nodeLineageTag": "50a361a0-95e8-4413-bedf-190268ccca31",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 812.59882378814507,
+            "y": 341.21782935060145
+          },
+          "nodeIndex": "scheme_performance",
+          "nodeLineageTag": "328af3d0-1c6f-4e87-b479-a024496415ee",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 734.11521993548376,
+            "y": -11.949649300413512
+          },
+          "nodeIndex": "fund_scorecard",
+          "nodeLineageTag": "5c39479d-361d-4238-86d6-c9501c212449",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1020.6288010759076,
+            "y": -50
+          },
+          "nodeIndex": "alpha_beta",
+          "nodeLineageTag": "fedd4c60-04e3-4bd8-a2eb-cc8f4595d4fb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 706.87942032568571,
+            "y": 694.88875334934107
+          },
+          "nodeIndex": "var_cvar_report",
+          "nodeLineageTag": "231f14c6-df31-432a-a189-e6d2e161804c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2674.6288010759076,
+            "y": 398.44437667467059
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2908.6288010759076,
+            "y": 470.44437667467059
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "5d91909f-789d-4c30-875f-0c67a0368b27",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 52,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

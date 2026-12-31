@@ -1,0 +1,126 @@
+table investor_transactions
+	lineageTag: cc08a02b-6e66-4a8d-af42-9e7c9f939ecb
+
+	column investor_id
+		dataType: string
+		lineageTag: 153bed41-b1cd-411f-99ca-e487d16023a0
+		summarizeBy: none
+		sourceColumn: investor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 834fd932-23d9-4295-ae8a-d081624c47bb
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 79f3d384-a289-4b6c-9ad7-b10c68a49241
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 45be3a30-bad9-4635-a5ee-2e20d580ed5d
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_inr
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d86fde3-1abe-4b62-8ab0-3d8791070a06
+		summarizeBy: sum
+		sourceColumn: amount_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 5fcd906d-daa4-456b-af2e-051032adbfee
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: fb8abc22-b789-4995-ad62-9e66d4d5afca
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_tier
+		dataType: string
+		lineageTag: d452cd5d-093d-4659-87a0-d4f3024419ab
+		summarizeBy: none
+		sourceColumn: city_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: e99ed51a-890d-4d63-bde9-44cd280ba461
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 9b873325-0074-4415-8344-d36301ad74e7
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_income_lakh
+		dataType: double
+		lineageTag: 70f98515-a52f-45a8-8c47-803aecce647f
+		summarizeBy: sum
+		sourceColumn: annual_income_lakh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_mode
+		dataType: string
+		lineageTag: 72c1342b-586a-4479-8416-be613f8b60ea
+		summarizeBy: none
+		sourceColumn: payment_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column kyc_status
+		dataType: string
+		lineageTag: 08931c4a-0fe5-4983-9a36-c62aea2b9b4c
+		summarizeBy: none
+		sourceColumn: kyc_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition investor_transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\investor_transactions.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"investor_id", type text}, {"transaction_date", type date}, {"amfi_code", Int64.Type}, {"transaction_type", type text}, {"amount_inr", Int64.Type}, {"state", type text}, {"city", type text}, {"city_tier", type text}, {"age_group", type text}, {"gender", type text}, {"annual_income_lakh", type number}, {"payment_mode", type text}, {"kyc_status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

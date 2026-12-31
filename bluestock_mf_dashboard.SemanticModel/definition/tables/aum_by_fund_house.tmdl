@@ -1,0 +1,62 @@
+table aum_by_fund_house
+	lineageTag: c6271de6-7140-4783-97a5-1889c15d6a3a
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dfa9b6f7-66d3-40a3-b59e-6d4ca5e73762
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_house
+		dataType: string
+		lineageTag: 88409f58-8add-452b-a8eb-effaaafd1746
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column aum_lakh_crore
+		dataType: double
+		lineageTag: b702de9e-d54a-4dc4-b7e9-65ae6d99e4f0
+		summarizeBy: sum
+		sourceColumn: aum_lakh_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aum_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: 6433713a-384a-4a6a-afaf-4d660d083056
+		summarizeBy: sum
+		sourceColumn: aum_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_schemes
+		dataType: int64
+		formatString: 0
+		lineageTag: f2616461-c3e4-44c0-bc41-1599eb76a8e2
+		summarizeBy: sum
+		sourceColumn: num_schemes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition aum_by_fund_house = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\aum_by_fund_house.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"fund_house", type text}, {"aum_lakh_crore", type number}, {"aum_crore", Int64.Type}, {"num_schemes", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

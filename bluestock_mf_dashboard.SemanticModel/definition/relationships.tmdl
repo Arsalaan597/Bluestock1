@@ -1,0 +1,83 @@
+relationship d579258b-675e-461a-9a28-7fc0c51e35bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fund_master.launch_date
+	toColumn: LocalDateTable_d518e850-0f35-481f-926d-20c448bdc3df.Date
+
+relationship AutoDetected_da5fdd5a-03b2-4f33-846a-0a9fad20d6f7
+	fromColumn: investor_transactions.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship AutoDetected_2afd60fc-ebe3-4e59-811e-29a0b7a21190
+	fromColumn: nav_history.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship AutoDetected_bb51537a-795e-447b-acd7-740d8b340fd4
+	fromColumn: portfolio_holdings.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship AutoDetected_04001c03-d283-4541-a740-f4933cca1440
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: scheme_performance.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship 9eaf089e-0d32-4a89-9cb8-2a586c079747
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fund_scorecard.peak_date
+	toColumn: LocalDateTable_e8295c74-03e0-4887-9180-988d97bb35c3.Date
+
+relationship 3d041cf9-1e29-4464-ad59-7a68075fcafd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fund_scorecard.trough_date
+	toColumn: LocalDateTable_a31e03a7-2976-46e5-81f1-f9363806317f.Date
+
+relationship AutoDetected_1e2d8ad3-8abb-47bc-9997-14d2c2e4596c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fund_scorecard.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship AutoDetected_94d47ddb-3a33-4c27-9c6c-cf3aebacd74f
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: alpha_beta.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship AutoDetected_87157b15-cc61-48b6-96f4-fa00b1ea8583
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: var_cvar_report.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship 62bdcbfd-181e-64f8-aede-04e4ee253471
+	fromColumn: nav_history.date
+	toColumn: DimDate.Date
+
+relationship c240f9dd-17e3-8aec-11d2-89211b44f81c
+	fromColumn: investor_transactions.transaction_date
+	toColumn: DimDate.Date
+
+relationship b39facbb-5d68-4537-08a9-3aeebaf2bfb3
+	fromColumn: portfolio_holdings.portfolio_date
+	toColumn: DimDate.Date
+
+relationship 9112870f-d9c1-0991-8002-72e2f092827e
+	fromColumn: aum_by_fund_house.date
+	toColumn: DimDate.Date
+
+relationship e2b1ea6e-870e-8583-2587-80b4beda2462
+	fromColumn: benchmark_indices.date
+	toColumn: DimDate.Date
+
+relationship 9c4cc3c0-35dd-7e08-18d5-c38df07c4c84
+	fromColumn: monthly_sip_inflows.month
+	toColumn: DimDate.Date
+
+relationship 43710221-9b8d-85b1-7407-168e3f66a748
+	fromColumn: category_inflows.month
+	toColumn: DimDate.Date
+
+relationship 89050725-8532-e6d9-d4e6-76f67e32f39a
+	fromColumn: industry_folio_count.month
+	toColumn: DimDate.Date
+

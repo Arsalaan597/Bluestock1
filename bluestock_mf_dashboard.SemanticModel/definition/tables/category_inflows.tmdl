@@ -1,0 +1,43 @@
+table category_inflows
+	lineageTag: 1e947bee-1bd9-439d-9d71-7e25f7f8e519
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a4d29cee-872d-4f8d-91df-6c9e78caaeb6
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column category
+		dataType: string
+		lineageTag: 5614925c-de87-4410-8aad-cac21602f3a5
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_inflow_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: 835081d5-c6c9-424d-8b6e-ac563e67f259
+		summarizeBy: sum
+		sourceColumn: net_inflow_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	partition category_inflows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\category_inflows.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"category", type text}, {"net_inflow_crore", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

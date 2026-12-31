@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "57d32db661c140e28527",
+  "position": {
+    "x": 24,
+    "y": 434,
+    "z": 2200,
+    "height": 240,
+    "width": 1232,
+    "tabOrder": 2200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_master"
+                    }
+                  },
+                  "Property": "scheme_name"
+                }
+              },
+              "queryRef": "fund_master.scheme_name",
+              "nativeQueryRef": "Scheme Name",
+              "displayName": "Scheme Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_master"
+                    }
+                  },
+                  "Property": "fund_house"
+                }
+              },
+              "queryRef": "fund_master.fund_house",
+              "nativeQueryRef": "Fund House",
+              "displayName": "Fund House"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_master"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "fund_master.category",
+              "nativeQueryRef": "Category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "aum_crore"
+                }
+              },
+              "queryRef": "scheme_performance.aum_crore",
+              "nativeQueryRef": "AUM (\u20b9 Cr)",
+              "displayName": "AUM (\u20b9 Cr)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "return_3yr_pct"
+                }
+              },
+              "queryRef": "scheme_performance.return_3yr_pct",
+              "nativeQueryRef": "3Y Return (%)",
+              "displayName": "3Y Return (%)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "std_dev_ann_pct"
+                }
+              },
+              "queryRef": "scheme_performance.std_dev_ann_pct",
+              "nativeQueryRef": "StdDev (%)",
+              "displayName": "Std Dev (%)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "sharpe_ratio"
+                }
+              },
+              "queryRef": "scheme_performance.sharpe_ratio",
+              "nativeQueryRef": "Sharpe Ratio",
+              "displayName": "Sharpe Ratio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "scheme_performance"
+                  }
+                },
+                "Property": "return_3yr_pct"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fund Scorecard (Right-click any row \u2192 Drill through \u2192 NAV Detail)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#012970'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

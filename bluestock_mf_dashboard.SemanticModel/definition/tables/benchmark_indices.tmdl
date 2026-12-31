@@ -1,0 +1,44 @@
+table benchmark_indices
+	lineageTag: d916e530-93a5-4313-b5c8-cb44a27b8677
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 78069bc8-027c-49d6-9ce0-e71d74c34ebf
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column index_name
+		dataType: string
+		lineageTag: 28516e04-a441-40e3-b1ab-3aff2b22289e
+		summarizeBy: none
+		sourceColumn: index_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column close_value
+		dataType: double
+		lineageTag: 025db3c4-cb4a-42a9-938a-72809046c7f3
+		summarizeBy: sum
+		sourceColumn: close_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition benchmark_indices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\benchmark_indices.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"index_name", type text}, {"close_value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

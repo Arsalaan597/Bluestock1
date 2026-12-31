@@ -1,0 +1,75 @@
+table monthly_sip_inflows
+	lineageTag: d0f866e9-f809-44d1-be60-743c2be7f75e
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e419c93f-0d9f-425e-88e1-d7d46e858a84
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sip_inflow_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: b40fd64b-4f17-42c5-a774-153386ca40d6
+		summarizeBy: sum
+		sourceColumn: sip_inflow_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_sip_accounts_crore
+		dataType: double
+		lineageTag: 0753253c-009f-4e40-af6c-dbb3343da50b
+		summarizeBy: sum
+		sourceColumn: active_sip_accounts_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column new_sip_accounts_lakh
+		dataType: double
+		lineageTag: c1f04d37-1b9d-4141-810c-8f389f8491bd
+		summarizeBy: sum
+		sourceColumn: new_sip_accounts_lakh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sip_aum_lakh_crore
+		dataType: double
+		lineageTag: 88227d68-294e-476c-a48f-025898617939
+		summarizeBy: sum
+		sourceColumn: sip_aum_lakh_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yoy_growth_pct
+		dataType: double
+		lineageTag: b292c5aa-962e-448c-856e-ff13d44d7d66
+		summarizeBy: sum
+		sourceColumn: yoy_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition monthly_sip_inflows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\monthly_sip_inflows.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"sip_inflow_crore", Int64.Type}, {"active_sip_accounts_crore", type number}, {"new_sip_accounts_lakh", type number}, {"sip_aum_lakh_crore", type number}, {"yoy_growth_pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,283 @@
+table _Measures
+	lineageTag: 5d91909f-789d-4c30-875f-0c67a0368b27
+
+	measure 'SIP Inflow (Dec 2025 Peak, Cr)' =
+			
+			CALCULATE (
+			    SUM ( monthly_sip_inflows[sip_inflow_crore] ),
+			    monthly_sip_inflows[month] = DATE ( 2025, 12, 1 )
+			)
+		formatString: #,0
+		lineageTag: 43e7998d-5a4e-425e-9c96-ace03dff3a7f
+
+	measure 'Total AUM (Latest Date, L Cr)' =
+			
+			VAR LatestDate = MAX ( aum_by_fund_house[date] )
+			RETURN
+			    CALCULATE (
+			        SUM ( aum_by_fund_house[aum_lakh_crore] ),
+			        aum_by_fund_house[date] = LatestDate
+			    )
+		formatString: #,0.00
+		lineageTag: 981ce7de-5ddb-4595-ab66-5526771f083b
+
+	measure 'Latest Folios (Cr)' =
+			
+			VAR LatestMonth = MAX ( industry_folio_count[month] )
+			RETURN
+			    CALCULATE (
+			        SUM ( industry_folio_count[total_folios_crore] ),
+			        industry_folio_count[month] = LatestMonth
+			    )
+		formatString: #,0.00
+		lineageTag: 60902295-0c11-4dcf-99b0-73224cf8e8b2
+
+	measure 'Scheme Count' =
+			
+			DISTINCTCOUNT ( fund_master[amfi_code] )
+		formatString: 0
+		lineageTag: 4c2e2f05-f24c-414c-88ee-682d222001f7
+
+	measure 'Total AUM (Latest Date, Cr)' =
+			
+			VAR LatestDate = MAX ( aum_by_fund_house[date] )
+			RETURN
+			    CALCULATE (
+			        SUM ( aum_by_fund_house[aum_crore] ),
+			        aum_by_fund_house[date] = LatestDate
+			    )
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000001
+
+	measure 'Latest Monthly SIP Inflow (Cr)' =
+			
+			VAR LatestMonth = MAX ( monthly_sip_inflows[month] )
+			RETURN
+			    CALCULATE (
+			        SUM ( monthly_sip_inflows[sip_inflow_crore] ),
+			        monthly_sip_inflows[month] = LatestMonth
+			    )
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000002
+
+	measure 'Total Transaction Amount (INR)' =
+			
+			SUM ( investor_transactions[amount_inr] )
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000003
+
+	measure 'Total Transaction Amount (Cr)' =
+			
+			DIVIDE ( [Total Transaction Amount (INR)], 10000000, 0 )
+		formatString: #,0.00
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000004
+
+	measure 'Monthly Transaction Amount (Cr)' =
+			
+			DIVIDE ( SUM ( investor_transactions[amount_inr] ), 10000000, 0 )
+		formatString: #,0.00
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000005
+
+	measure 'Transaction Count' =
+			
+			COUNTROWS ( investor_transactions )
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000006
+
+	measure 'Avg SIP Amount (INR)' =
+			
+			CALCULATE (
+			    AVERAGE ( investor_transactions[amount_inr] ),
+			    investor_transactions[transaction_type] = "SIP"
+			)
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000007
+
+	measure 'Gross Inflow (INR)' =
+			
+			CALCULATE (
+			    SUM ( investor_transactions[amount_inr] ),
+			    investor_transactions[transaction_type] IN { "SIP", "Lumpsum" }
+			)
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000008
+
+	measure 'Total Redemptions (INR)' =
+			
+			CALCULATE (
+			    SUM ( investor_transactions[amount_inr] ),
+			    investor_transactions[transaction_type] = "Redemption"
+			)
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000009
+
+	measure 'Net Inflow (INR)' =
+			
+			[Gross Inflow (INR)] - [Total Redemptions (INR)]
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000010
+
+	measure 'Net Inflow (Cr)' =
+			
+			DIVIDE ( [Net Inflow (INR)], 10000000, 0 )
+		formatString: #,0.00
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000011
+
+	measure 'Nifty 50 Close' =
+			
+			CALCULATE (
+			    AVERAGE ( benchmark_indices[close_value] ),
+			    benchmark_indices[index_name] = "NIFTY50"
+			)
+		formatString: #,0.00
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000012
+
+	measure 'Net Category Inflow (Cr)' =
+			
+			SUM ( category_inflows[net_inflow_crore] )
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000013
+
+	measure 'FY25 Net Category Inflow (Cr)' =
+			
+			CALCULATE (
+			    SUM ( category_inflows[net_inflow_crore] ),
+			    DimDate[Date] >= DATE ( 2024, 4, 1 ),
+			    DimDate[Date] <= DATE ( 2025, 3, 31 )
+			)
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000014
+
+	measure 'Latest NAV' =
+			
+			VAR LatestDt = MAX ( nav_history[date] )
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( nav_history[nav] ),
+			        nav_history[date] = LatestDt
+			    )
+		formatString: #,0.00
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000015
+
+	measure 'Avg 3Y Return (%)' =
+			
+			DIVIDE ( AVERAGE ( scheme_performance[return_3yr_pct] ), 100, 0 )
+		formatString: 0.00%
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000016
+
+	measure 'Avg Annualized StdDev (%)' =
+			
+			DIVIDE ( AVERAGE ( scheme_performance[std_dev_ann_pct] ), 100, 0 )
+		formatString: 0.00%
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000017
+
+	measure 'Avg Sharpe Ratio (Reported)' =
+			
+			AVERAGE ( scheme_performance[sharpe_ratio] )
+		formatString: 0.00
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000018
+
+	measure 'Avg Max Drawdown (%)' =
+			
+			DIVIDE ( AVERAGE ( scheme_performance[max_drawdown_pct] ), 100, 0 )
+		formatString: 0.00%
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000019
+
+	measure 'Rebased NAV (Base = 100)' =
+			
+			VAR FirstNavDate =
+			    CALCULATE (
+			        MIN ( nav_history[date] ),
+			        ALLSELECTED ( DimDate[Date] )
+			    )
+			VAR BaseNAV =
+			    CALCULATE (
+			        AVERAGE ( nav_history[nav] ),
+			        DimDate[Date] = FirstNavDate
+			    )
+			VAR CurrNAV = AVERAGE ( nav_history[nav] )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrNAV ) && BaseNAV > 0, DIVIDE ( CurrNAV, BaseNAV ) * 100 )
+		formatString: #,0.00
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000020
+
+	measure 'Rebased Benchmark (Base = 100)' =
+			
+			VAR BenchKey =
+			    SELECTEDVALUE ( fund_master[benchmark_key], "NIFTY50" )
+			VAR FirstBenchDate =
+			    CALCULATE (
+			        MIN ( benchmark_indices[date] ),
+			        ALLSELECTED ( DimDate[Date] ),
+			        benchmark_indices[index_name] = BenchKey
+			    )
+			VAR BaseBench =
+			    CALCULATE (
+			        AVERAGE ( benchmark_indices[close_value] ),
+			        DimDate[Date] = FirstBenchDate,
+			        benchmark_indices[index_name] = BenchKey
+			    )
+			VAR CurrBench =
+			    CALCULATE (
+			        AVERAGE ( benchmark_indices[close_value] ),
+			        benchmark_indices[index_name] = BenchKey
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrBench ) && BaseBench > 0, DIVIDE ( CurrBench, BaseBench ) * 100 )
+		formatString: #,0.00
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000021
+
+	measure 'Selected Scheme Label' =
+			
+			SELECTEDVALUE (
+			    fund_master[scheme_name],
+			    "All Schemes (Drill through from Fund Performance)"
+			)
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000022
+
+	measure 'Top 5 FY25 Net Category Inflow (Cr)' =
+			
+			VAR CurrentCat = SELECTEDVALUE ( category_inflows[category] )
+			VAR CatRank =
+			    IF (
+			        ISINSCOPE ( category_inflows[category] ),
+			        RANKX (
+			            ALLSELECTED ( category_inflows[category] ),
+			            [FY25 Net Category Inflow (Cr)],
+			            ,
+			            DESC,
+			            DENSE
+			        )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentCat ) && CatRank <= 5,
+			        [FY25 Net Category Inflow (Cr)]
+			    )
+		formatString: #,0
+		lineageTag: a1b2c3d4-2001-4001-8001-000000000023
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 40852655-faca-4254-94c4-3bc28259eea6
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

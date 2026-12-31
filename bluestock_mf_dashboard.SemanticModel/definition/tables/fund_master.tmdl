@@ -1,0 +1,171 @@
+table fund_master
+	lineageTag: df9da94f-63c3-4eba-a637-8edec567570a
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: df141f9c-1f0c-4bf1-8651-89e821ac75fb
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_house
+		dataType: string
+		lineageTag: ee7ece15-7340-4bac-baad-2ce63c2a6570
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheme_name
+		dataType: string
+		lineageTag: 787cd8ba-debf-43be-98d4-b326301be727
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 2292191c-2bce-4705-9878-84bd501fed61
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: 2a8c40b2-6c73-45f3-946d-fd7b4d16d39a
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan
+		dataType: string
+		lineageTag: 5408ed71-18bc-407c-9c4f-c6394d913049
+		summarizeBy: none
+		sourceColumn: plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column launch_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9b7a42e4-369b-45f9-9c0a-ee50e7d4af21
+		summarizeBy: none
+		sourceColumn: launch_date
+
+		variation Variation
+			isDefault
+			relationship: d579258b-675e-461a-9a28-7fc0c51e35bf
+			defaultHierarchy: LocalDateTable_d518e850-0f35-481f-926d-20c448bdc3df.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column benchmark
+		dataType: string
+		lineageTag: 7b1d79af-cd1f-422d-a537-80cea14d5a99
+		summarizeBy: none
+		sourceColumn: benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_ratio_pct
+		dataType: double
+		lineageTag: 1787c101-10ff-42a1-8ad3-21d0f4384ac8
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exit_load_pct
+		dataType: double
+		lineageTag: f5a87af1-4df5-4808-b2f5-5221c254167f
+		summarizeBy: sum
+		sourceColumn: exit_load_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_sip_amount
+		dataType: int64
+		formatString: 0
+		lineageTag: d29aef36-3c93-4771-a5cd-d08708faeb26
+		summarizeBy: sum
+		sourceColumn: min_sip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_lumpsum_amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c8c2d50-d863-4479-8c4f-0b04e80e9e6a
+		summarizeBy: sum
+		sourceColumn: min_lumpsum_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_manager
+		dataType: string
+		lineageTag: 8ccbd269-bbed-41fe-8526-72979d9d0ff1
+		summarizeBy: none
+		sourceColumn: fund_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_category
+		dataType: string
+		lineageTag: e8bfa5d8-73c3-4350-a9b2-d6ebe5fc3672
+		summarizeBy: none
+		sourceColumn: risk_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sebi_category_code
+		dataType: string
+		lineageTag: 4fff642d-f9c8-41ae-94c9-fa32388a8007
+		summarizeBy: none
+		sourceColumn: sebi_category_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column benchmark_key =
+			SWITCH (
+			    fund_master[benchmark],
+			    "NIFTY 50 TRI", "NIFTY50",
+			    "NIFTY 100 TRI", "NIFTY100",
+			    "NIFTY 500 TRI", "NIFTY500",
+			    "NIFTY Midcap 150 TRI", "NIFTY_MIDCAP150",
+			    "BSE 250 SmallCap TRI", "BSE_SMALLCAP",
+			    "CRISIL Dynamic Gilt Index", "CRISIL_GILT",
+			    "CRISIL Liquid Fund AI Index", "CRISIL_LIQUID",
+			    "CRISIL Short Term Bond Index", "CRISIL_GILT",
+			    "NIFTY Large Midcap 250 TRI", "NIFTY500",
+			    "NIFTY Midcap 50 TRI", "NIFTY_MIDCAP150",
+			    "NIFTY50"
+			)
+		dataType: string
+		lineageTag: a1b2c3d4-1001-4001-8001-000000000001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fund_master = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\fund_master.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"fund_house", type text}, {"scheme_name", type text}, {"category", type text}, {"sub_category", type text}, {"plan", type text}, {"launch_date", type date}, {"benchmark", type text}, {"expense_ratio_pct", type number}, {"exit_load_pct", type number}, {"min_sip_amount", Int64.Type}, {"min_lumpsum_amount", Int64.Type}, {"fund_manager", type text}, {"risk_category", type text}, {"sebi_category_code", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

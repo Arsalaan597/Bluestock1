@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "89c5bfa6a8241283523e",
+    "p2fundperformance00001",
+    "p3investoranalytics1",
+    "p4sipmarkettrends001",
+    "p5navdetaildrill0001"
+  ],
+  "activePageName": "89c5bfa6a8241283523e"
+}

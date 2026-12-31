@@ -1,0 +1,265 @@
+table fund_scorecard
+	lineageTag: 5c39479d-361d-4238-86d6-c9501c212449
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c725b3d-6406-43e6-b4e8-fe62926ad97d
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheme_name
+		dataType: string
+		lineageTag: abcd0311-1b0f-49b8-a142-68d3d7efe3b4
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_house
+		dataType: string
+		lineageTag: e0b1e2ed-ca71-4bd8-9ef0-0d330ef40dc4
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: e7e2cd5f-22fe-4c76-9da2-c2bcb155d59e
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: c78a6e2f-2d11-44c9-8d4b-5d856aef57c0
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_ratio_pct
+		dataType: double
+		lineageTag: 148089ab-0401-4b48-bf02-328702eaf7bd
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cagr_1yr
+		dataType: double
+		lineageTag: 283502bb-13cc-45cb-903a-56100fc0374c
+		summarizeBy: sum
+		sourceColumn: cagr_1yr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cagr_3yr
+		dataType: double
+		lineageTag: 091eabbd-caf7-4ef9-83e2-f06830f2e5ae
+		summarizeBy: sum
+		sourceColumn: cagr_3yr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cagr_5yr
+		dataType: string
+		lineageTag: faea79c4-a3ba-459e-ae82-780c502c1a0b
+		summarizeBy: none
+		sourceColumn: cagr_5yr
+
+		annotation SummarizationSetBy = Automatic
+
+	column sharpe_ratio
+		dataType: double
+		lineageTag: 032f5036-fa4d-4ccf-8127-16d3f4ead965
+		summarizeBy: sum
+		sourceColumn: sharpe_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sortino_ratio
+		dataType: double
+		lineageTag: f75e1f4b-348d-451e-9e84-cde5130fdb9d
+		summarizeBy: sum
+		sourceColumn: sortino_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column alpha
+		dataType: double
+		lineageTag: a310feae-a9b2-41ac-9ec1-084013c7cd43
+		summarizeBy: sum
+		sourceColumn: alpha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column beta
+		dataType: double
+		lineageTag: 9a3e377c-d5b4-40c9-a734-89c637b4b87a
+		summarizeBy: sum
+		sourceColumn: beta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tracking_error_nifty100
+		dataType: double
+		lineageTag: 4acd74d7-6099-4506-bc73-e00423e205a8
+		summarizeBy: sum
+		sourceColumn: tracking_error_nifty100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tracking_error_nifty50
+		dataType: double
+		lineageTag: c7fe571b-38cc-4051-95af-0cb56529a6a9
+		summarizeBy: sum
+		sourceColumn: tracking_error_nifty50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_drawdown
+		dataType: double
+		lineageTag: 11839eb6-02d7-4cb3-b6b3-2050a4558dfb
+		summarizeBy: sum
+		sourceColumn: max_drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column peak_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0270b8ef-4eb2-42e1-9041-e579dff5d1e8
+		summarizeBy: none
+		sourceColumn: peak_date
+
+		variation Variation
+			isDefault
+			relationship: 9eaf089e-0d32-4a89-9cb8-2a586c079747
+			defaultHierarchy: LocalDateTable_e8295c74-03e0-4887-9180-988d97bb35c3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column trough_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9abe0d49-354f-44b0-8a22-ec0848aaa7bd
+		summarizeBy: none
+		sourceColumn: trough_date
+
+		variation Variation
+			isDefault
+			relationship: 3d041cf9-1e29-4464-ad59-7a68075fcafd
+			defaultHierarchy: LocalDateTable_a31e03a7-2976-46e5-81f1-f9363806317f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column score_3yr_cagr
+		dataType: double
+		lineageTag: 1d6f0bdf-f740-4281-be88-b72982993106
+		summarizeBy: sum
+		sourceColumn: score_3yr_cagr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_sharpe
+		dataType: double
+		lineageTag: ccfcef81-2fac-4f1a-ac8a-6ee03b242a7c
+		summarizeBy: sum
+		sourceColumn: score_sharpe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_alpha
+		dataType: double
+		lineageTag: b0162cee-75d2-478e-a2b9-0da7aa7cbc60
+		summarizeBy: sum
+		sourceColumn: score_alpha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_expense
+		dataType: double
+		lineageTag: 7d219811-246e-4659-bf54-d74e6c7e18e3
+		summarizeBy: sum
+		sourceColumn: score_expense
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_drawdown
+		dataType: double
+		lineageTag: 184ca910-5e4e-4acc-9fa2-9675bb188dba
+		summarizeBy: sum
+		sourceColumn: score_drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column composite_score
+		dataType: double
+		lineageTag: b506968e-72d5-4305-9b03-ed71c2721de3
+		summarizeBy: sum
+		sourceColumn: composite_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column overall_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: df182c05-b9aa-4e59-8f5e-f44e927ffe61
+		summarizeBy: sum
+		sourceColumn: overall_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fund_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\fund_scorecard.csv"),[Delimiter=",", Columns=25, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"sub_category", type text}, {"expense_ratio_pct", type number}, {"cagr_1yr", type number}, {"cagr_3yr", type number}, {"cagr_5yr", type text}, {"sharpe_ratio", type number}, {"sortino_ratio", type number}, {"alpha", type number}, {"beta", type number}, {"tracking_error_nifty100", type number}, {"tracking_error_nifty50", type number}, {"max_drawdown", type number}, {"peak_date", type date}, {"trough_date", type date}, {"score_3yr_cagr", type number}, {"score_sharpe", type number}, {"score_alpha", type number}, {"score_expense", type number}, {"score_drawdown", type number}, {"composite_score", type number}, {"overall_rank", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "p5navdetaildrill0001",
+  "displayName": "NAV Detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "navDetailBinding",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_scheme_name",
+        "boundFilter": "Filter_scheme_name",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fund_master"
+              }
+            },
+            "Property": "scheme_name"
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter_scheme_name",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fund_master"
+              }
+            },
+            "Property": "scheme_name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

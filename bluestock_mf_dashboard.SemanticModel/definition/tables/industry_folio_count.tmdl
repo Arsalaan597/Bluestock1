@@ -1,0 +1,76 @@
+table industry_folio_count
+	lineageTag: fda3515e-980d-4576-ab95-e6f77dc53f41
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 319e458b-3420-4fb5-943c-046a19e2493b
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_folios_crore
+		dataType: double
+		lineageTag: 2f6d7526-f0a4-45d8-ba2c-b68c46e5153e
+		summarizeBy: sum
+		sourceColumn: total_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column equity_folios_crore
+		dataType: double
+		lineageTag: dc981d1e-b924-4a1e-8a7c-21f323374bfe
+		summarizeBy: sum
+		sourceColumn: equity_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column debt_folios_crore
+		dataType: double
+		lineageTag: c5d994a7-57c3-4008-b210-b85a35fc07d0
+		summarizeBy: sum
+		sourceColumn: debt_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hybrid_folios_crore
+		dataType: double
+		lineageTag: 2c0607ef-583e-4cd0-824c-b95c23ac1678
+		summarizeBy: sum
+		sourceColumn: hybrid_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column others_folios_crore
+		dataType: double
+		lineageTag: e0bac0a1-74fb-49fa-b923-b5dc6567a144
+		summarizeBy: sum
+		sourceColumn: others_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition industry_folio_count = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\_dev\projects\bluestock\data\processed\industry_folio_count.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"total_folios_crore", type number}, {"equity_folios_crore", type number}, {"debt_folios_crore", type number}, {"hybrid_folios_crore", type number}, {"others_folios_crore", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
