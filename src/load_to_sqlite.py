@@ -17,7 +17,7 @@ from sqlalchemy import create_engine, event, text
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
-SCHEMA_PATH = PROJECT_ROOT / "schema.sql"
+SCHEMA_PATH = PROJECT_ROOT / "sql" / "schema.sql"
 DB_PATH = PROJECT_ROOT / "bluestock_mf.db"
 
 logging.basicConfig(

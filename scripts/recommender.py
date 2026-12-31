@@ -26,7 +26,7 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = BASE_DIR / "bluestock_mf.db"
 DEFAULT_SCORECARD_PATH = BASE_DIR / "fund_scorecard.csv"
 
